@@ -2,6 +2,9 @@
 
 > Chat y comparador de modelos locales con Ollama
 
+[![CI](https://github.com/josemanueb/IngenIA/actions/workflows/ci.yml/badge.svg)](https://github.com/josemanueb/IngenIA/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Interfaz web ligera para interactuar con modelos de lenguaje locales sin depender de la nube. Compatible con **Linux** y **Windows**.
 
 ---
@@ -83,6 +86,13 @@ Descarga desde [GitHub Releases](https://github.com/josemanueb/IngenIA/releases)
 | `npm run dist:linux` | Empaqueta AppImage/deb |
 | `npm run dist:win` | Empaqueta .exe (NSIS) |
 | `npm run dist:mac` | Empaqueta .dmg |
+
+---
+
+## Calidad
+
+- **CI** en GitHub Actions (`.github/workflows/ci.yml`): `npm ci` + `npm run build` en Node 20.
+- El build de producción se genera en `dist/` y se sirve con `npm run serve`.
 
 ---
 
