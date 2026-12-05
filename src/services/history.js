@@ -45,16 +45,21 @@ export function saveConversation(modelName, messages, conversationId) {
   const trimmed = index.slice(0, maxEntries)
   saveChatIndex(trimmed)
 
-  try {
-    localStorage.setItem(`${STORAGE_KEY}-${id}`, JSON.stringify(messages))
-  } catch {
-    const old = trimmed.pop()
-    if (old) localStorage.removeItem(`${STORAGE_KEY}-${old.id}`)
+  // Si no cabe, va eliminando los chats mas antiguos hasta que quepa. Antes
+  // solo se hacia un intento con la ultima entrada, asi que un chat muy largo
+  // (o un almacenamiento casi lleno) se perdia en silencio.
+  const serialized = JSON.stringify(messages)
+  while (true) {
     try {
-      localStorage.setItem(`${STORAGE_KEY}-${id}`, JSON.stringify(messages))
-    } catch {}
-    saveChatIndex(trimmed)
+      localStorage.setItem(`${STORAGE_KEY}-${id}`, serialized)
+      break
+    } catch {
+      const old = trimmed.pop()
+      if (!old) break
+      localStorage.removeItem(`${STORAGE_KEY}-${old.id}`)
+    }
   }
+  saveChatIndex(trimmed)
 
   return id
 }

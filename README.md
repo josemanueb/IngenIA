@@ -174,4 +174,4 @@ Medianoche, Océano, Bosque, Atardecer, Púrpura, Dracula
 
 ## Licencia
 
-MIT
+[MIT](LICENSE)
